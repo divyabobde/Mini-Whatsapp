@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create New Chat</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+
+  <div class="bg-white shadow-2xl rounded-2xl p-8 w-full max-w-md">
+    <h2 class="text-3xl font-bold text-center text-green-600 mb-6">
+      Create New Chat 💬
+    </h2>
+
+    <!-- New Chat Form -->
+    <form method="POST" action="/chats" class="space-y-5">
+      
+      <div>
+        <label class="block text-gray-700 font-semibold mb-2" for="from">
+          From:
+        </label>
+        <input
+          type="text"
+          name="from"
+          id="from"
+          placeholder="Sender's name"
+          required
+          class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-green-400 focus:outline-none"
+        />
+      </div>
+
+      <div>
+        <label class="block text-gray-700 font-semibold mb-2" for="to">
+          To:
+        </label>
+        <input
+          type="text"
+          name="to"
+          id="to"
+          placeholder="Receiver's name"
+          required
+          class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-green-400 focus:outline-none"
+        />
+      </div>
+
+      <div>
+        <label class="block text-gray-700 font-semibold mb-2" for="msg">
+          Message:
+        </label>
+        <textarea
+          name="msg"
+          id="msg"
+          rows="4"
+          placeholder="Type your message..."
+          class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-green-400 focus:outline-none"
+        ></textarea>
+      </div>
+
+      <button
+        type="submit"
+        class="w-full bg-green-600 text-white py-2 rounded-lg font-semibold hover:bg-green-700 transition"
+      >
+        Create Chat
+      </button>
+    </form>
+
+    <div class="text-center mt-6">
+      <a href="/chats" class="text-blue-500 hover:underline text-sm">
+        ← Back to Chats
+      </a>
+    </div>
+  </div>
+
+</body>
+</html>

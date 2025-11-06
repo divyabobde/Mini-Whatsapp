@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Whatsapp 💬</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex flex-col items-center p-6">
+
+  <!-- Header -->
+  <header class="text-center mb-8">
+    <h1 class="text-4xl font-extrabold text-green-600 tracking-wide mb-2">Mini Whatsapp</h1>
+    <p class="text-gray-500 text-sm">A simple chat manager using Node + MongoDB</p>
+  </header>
+
+  <!-- New Chat Button -->
+  <form action="/chat/new" method="GET" class="mb-6">
+    <button
+      class="bg-green-600 text-white px-6 py-2 rounded-lg font-semibold shadow-md hover:bg-green-700 transition-all duration-200"
+    >
+      ➕ New Chat
+    </button>
+  </form>
+
+  <!-- All Chats -->
+  <div class="w-full max-w-2xl space-y-6">
+    <% chats.forEach(chat => { %>
+      <div class="bg-white rounded-xl shadow-md p-5 border border-gray-200 hover:shadow-lg transition duration-200">
+        <div class="flex justify-between items-center mb-2">
+          <p class="text-sm text-gray-600">
+            <strong class="text-blue-600">From:</strong> <%= chat.from %>  
+            <span class="mx-2">➡️</span>
+            <strong class="text-purple-600">To:</strong> <%= chat.to %>
+          </p>
+          <p class="text-xs text-gray-400"><%= chat.created_at.toLocaleString() %></p>
+        </div>
+
+        <div class="bg-blue-50 p-4 rounded-lg mb-3">
+          <p class="text-gray-800 font-medium"><%= chat.msg %></p>
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex space-x-4">
+          <form method="GET" action="/chats/<%= chat._id %>/edit">
+            <button
+              class="bg-blue-400 text-white px-4 py-1 rounded-lg text-sm hover:bg-blue-600 transition"
+            >
+              ✏️ Edit
+            </button>
+          </form>
+
+          <form method="POST" action="/chats/<%= chat._id %>?_method=DELETE">
+            <button
+              class="bg-zinc-400 text-white px-4 py-1 rounded-lg text-sm hover:bg-red-600 transition"
+            >
+              🗑️ Delete
+            </button>
+          </form>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+
+</body>
+</html>
